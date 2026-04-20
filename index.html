@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>stay-lux</title>
+</head>
+<body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>StayLux | Professional Luxury Hotel</title>
+  <!-- Bootstrap 5 CSS + Icons + core JS (required for navbar toggler) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons (for professional icons) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Google Fonts: subtle modern serif + sans -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fefcf8;
+      scroll-behavior: smooth;
+    }
+    h1, h2, h3, .logo-font, .brand-name {
+      font-family: 'Playfair Display', serif;
+    }
+    /* custom luxe color scheme: warm neutrals, gold accents */
+    :root {
+      --lux-gold: #c7a252;
+      --lux-dark: #1e2a2e;
+      --lux-soft: #f9f5eb;
+      --lux-charcoal: #2c3a3f;
+    }
+    .navbar {
+      background-color: rgba(255, 253, 248, 0.96);
+      backdrop-filter: blur(2px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.02), 0 1px 2px rgba(0,0,0,0.03);
+      transition: all 0.2s ease;
+      padding: 0.8rem 0;
+    }
+    .navbar-brand {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--lux-dark);
+    }
+    .navbar-brand span {
+      color: var(--lux-gold);
+      font-weight: 600;
+    }
+    .nav-link {
+      font-weight: 500;
+      color: #3a4a4f;
+      margin: 0 0.2rem;
+      transition: 0.2s;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: var(--lux-gold);
+    }
+    .btn-gold {
+      background-color: var(--lux-gold);
+      border: none;
+      color: #1e2a2e;
+      font-weight: 600;
+      padding: 0.5rem 1.6rem;
+      border-radius: 40px;
+      transition: 0.25s;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+    .btn-gold:hover {
+      background-color: #b58b3c;
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(199,162,82,0.2);
+    }
+    .btn-outline-gold {
+      border: 1.5px solid var(--lux-gold);
+      background: transparent;
+      color: var(--lux-dark);
+      border-radius: 40px;
+      font-weight: 500;
+      padding: 0.5rem 1.4rem;
+      transition: 0.25s;
+    }
+    .btn-outline-gold:hover {
+      background: var(--lux-gold);
+      color: white;
+      border-color: var(--lux-gold);
+    }
+    .hero-section {
+      background: linear-gradient(105deg, #f1ede4 0%, #ffffff 100%);
+      padding: 5rem 0 4rem 0;
+    }
+    .hero-title {
+      font-size: 3.8rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #1e2a2e;
+    }
+    .hero-accent {
+      color: var(--lux-gold);
+    }
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 600;
+      position: relative;
+      display: inline-block;
+      margin-bottom: 2rem;
+    }
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 0;
+      width: 70px;
+      height: 3px;
+      background: var(--lux-gold);
+    }
+    .card-lux {
+      border: none;
+      border-radius: 20px;
+      background: white;
+      transition: transform 0.25s ease, box-shadow 0.3s;
+      box-shadow: 0 12px 28px -8px rgba(0,0,0,0.05);
+      overflow: hidden;
+    }
+    .card-lux:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 38px -12px rgba(0,0,0,0.12);
+    }
+    .room-img {
+      height: 220px;
+      object-fit: cover;
+      width: 100%;
+    }
+    .price-tag {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--lux-gold);
+    }
+    .testimonial-card {
+      background: #ffffffea;
+      border-radius: 24px;
+      padding: 1.5rem;
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.03);
+      border: 1px solid rgba(199,162,82,0.15);
+    }
+    .footer {
+      background-color: #1e2a2e;
+      color: #ddddcc;
+    }
+    .social-icon {
+      font-size: 1.5rem;
+      margin-right: 1rem;
+      color: #c7a252;
+      transition: 0.2s;
+    }
+    .social-icon:hover {
+      color: #e9c27c;
+    }
+    .booking-badge {
+      background: var(--lux-gold);
+      border-radius: 50px;
+      padding: 0.3rem 0.9rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 2.6rem;
+      }
+      .hero-section {
+        padding: 3rem 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ========== NAVBAR (Bootstrap + JS toggler) ========== -->
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">Stay<span>Lux</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#rooms">Rooms</a></li>
+        <li class="nav-item"><a class="nav-link" href="#amenities">Amenities</a></li>
+        <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonials</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+      <div class="d-flex">
+        <a href="#" class="btn btn-gold" id="bookNowBtnHeader">Book Now</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ========== HERO SECTION ========== -->
+<section id="home" class="hero-section">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <div class="mb-3"><span class="booking-badge">★★★★★ 5-Star Luxury</span></div>
+        <h1 class="hero-title">Experience the Pinnacle of <span class="hero-accent">Elegance</span> at StayLux</h1>
+        <p class="lead mt-3 text-secondary">Where timeless sophistication meets modern comfort. Ocean views, world-class spa, and Michelin-starred dining await.</p>
+        <div class="d-flex flex-wrap gap-3 mt-4">
+          <button class="btn btn-gold px-4 py-2 fs-6" id="heroBookBtn">Reserve Your Suite</button>
+          <button class="btn btn-outline-gold px-4 py-2 fs-6" id="exploreBtn">Discover More</button>
+        </div>
+        <div class="row mt-5">
+          <div class="col-4">
+            <h4 class="fw-bold mb-0">240+</h4>
+            <small class="text-secondary">Luxury Suites</small>
+          </div>
+          <div class="col-4">
+            <h4 class="fw-bold mb-0">6</h4>
+            <small class="text-secondary">Fine Dining</small>
+          </div>
+          <div class="col-4">
+            <h4 class="fw-bold mb-0">2</h4>
+            <small class="text-secondary">Infinity Pools</small>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <img src="https://images.pexels.com/photos/258154/pexels-photo-258154.jpeg?auto=compress&cs=tinysrgb&w=800" alt="StayLux hotel lobby" class="img-fluid rounded-4 shadow-lg" style="object-fit: cover; height: 380px; width: 100%;">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ROOMS SECTION ========== -->
+<section id="rooms" class="py-5">
+  <div class="container py-4">
+    <div class="text-center mb-5">
+      <h2 class="section-title d-inline-block">Signature Suites</h2>
+      <p class="mt-3 text-secondary">Indulge in our curated collection of lavish accommodations</p>
+    </div>
+    <div class="row g-4" id="roomsContainer">
+      <!-- Rooms will be injected dynamically via JavaScript for easier maintenance, but also static fallback? JS will render rooms -->
+    </div>
+  </div>
+</section>
+
+<!-- ========== AMENITIES SECTION ========== -->
+<section id="amenities" class="py-5 bg-light" style="background-color: #fefaf2 !important;">
+  <div class="container py-4">
+    <div class="text-center mb-5">
+      <h2 class="section-title d-inline-block">World-Class Amenities</h2>
+      <p class="mt-3 text-secondary">Every detail designed for your absolute comfort</p>
+    </div>
+    <div class="row g-4 text-center">
+      <div class="col-md-4">
+        <div class="p-4 bg-white rounded-4 shadow-sm h-100">
+          <i class="bi bi-water fs-1" style="color: #c7a252;"></i>
+          <h4 class="mt-3">Infinity Pool</h4>
+          <p class="text-muted">Horizon-edge pool overlooking the coastline, heated & swim-up bar.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="p-4 bg-white rounded-4 shadow-sm h-100">
+          <i class="bi bi-cup-straw fs-1" style="color: #c7a252;"></i>
+          <h4 class="mt-3">Mixology Bar</h4>
+          <p class="text-muted">Craft cocktails & rare spirits from award-winning mixologists.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="p-4 bg-white rounded-4 shadow-sm h-100">
+          <i class="bi bi-gem fs-1" style="color: #c7a252;"></i>
+          <h4 class="mt-3">Luxury Spa</h4>
+          <p class="text-muted">Holistic treatments, jacuzzi, and traditional hammam.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="p-4 bg-white rounded-4 shadow-sm h-100">
+          <i class="bi bi-egg-fried fs-1" style="color: #c7a252;"></i>
+          <h4 class="mt-3">Gourmet Dining</h4>
+          <p class="text-muted">Three signature restaurants with seasonal tasting menus.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="p-4 bg-white rounded-4 shadow-sm h-100">
+          <i class="bi bi-dumbbell fs-1" style="color: #c7a252;"></i>
+          <h4 class="mt-3">Fitness Center</h4>
+          <p class="text-muted">24/7 Technogym equipment & personal training.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="p-4 bg-white rounded-4 shadow-sm h-100">
+          <i class="bi bi-car-front fs-1" style="color: #c7a252;"></i>
+          <h4 class="mt-3">Chauffeur Service</h4>
+          <p class="text-muted">Luxury transfers from airport & private tours.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TESTIMONIALS ========== -->
+<section id="testimonials" class="py-5">
+  <div class="container py-4">
+    <div class="text-center mb-5">
+      <h2 class="section-title d-inline-block">Guest Stories</h2>
+      <p class="mt-3 text-secondary">What our guests say about StayLux experience</p>
+    </div>
+    <div class="row g-4" id="testimonialsContainer"></div>
+  </div>
+</section>
+
+<!-- ========== CONTACT & NEWSLETTER ========== -->
+<section id="contact" class="py-5" style="background: #f1ede4;">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-md-6">
+        <h3 class="display-6 fw-semibold">Reserve your <span class="text-gold" style="color:#c7a252;">StayLux</span> escape</h3>
+        <p class="mt-3">Contact our concierge team for exclusive offers, early check-in, and personalized experiences.</p>
+        <ul class="list-unstyled mt-4">
+          <li class="mb-2"><i class="bi bi-telephone-fill me-2" style="color:#c7a252;"></i> +1 (888) 794-2589</li>
+          <li class="mb-2"><i class="bi bi-envelope-fill me-2" style="color:#c7a252;"></i> reservations@staylux.com</li>
+          <li class="mb-2"><i class="bi bi-geo-alt-fill me-2" style="color:#c7a252;"></i> 1200 Ocean Drive, Malibu, California</li>
+        </ul>
+        <div class="mt-4">
+          <input type="email" id="newsEmail" class="form-control form-control-lg rounded-pill" placeholder="Your email for exclusive offers" style="max-width: 300px; display: inline-block;">
+          <button class="btn btn-gold rounded-pill px-4 mt-2 mt-sm-0" id="subscribeBtn">Subscribe</button>
+          <div id="subscribeMsg" class="small mt-2 fst-italic"></div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="bg-white p-4 rounded-4 shadow">
+          <h4>Send a message</h4>
+          <input type="text" class="form-control mb-3" id="guestName" placeholder="Full name">
+          <input type="email" class="form-control mb-3" id="guestEmailContact" placeholder="Email address">
+          <textarea rows="3" class="form-control mb-3" id="guestMsg" placeholder="How can we assist you?"></textarea>
+          <button class="btn btn-gold w-100" id="sendMsgBtn">Send Inquiry</button>
+          <div id="contactFeedback" class="small mt-2 text-center"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer pt-5 pb-4">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4">
+        <h3 class="text-white">Stay<span style="color:#c7a252;">Lux</span></h3>
+        <p class="small mt-2">Redefining luxury hospitality through timeless elegance, curated service, and unforgettable moments.</p>
+      </div>
+      <div class="col-md-4">
+        <h5 class="text-white">Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a href="#home" class="text-decoration-none text-light-emphasis footer-link">Home</a></li>
+          <li><a href="#rooms" class="text-decoration-none text-light-emphasis footer-link">Luxury Rooms</a></li>
+          <li><a href="#amenities" class="text-decoration-none text-light-emphasis footer-link">Amenities</a></li>
+          <li><a href="#testimonials" class="text-decoration-none text-light-emphasis footer-link">Reviews</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4">
+        <h5 class="text-white">Connect</h5>
+        <div>
+          <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+        </div>
+        <p class="mt-3 small">&copy; 2025 StayLux Hotels. All rights reserved.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Bootstrap JS Bundle (for navbar toggler, collapse, etc) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // ====================== ROOMS DATA (JS for dynamic rendering) ======================
+  const roomsData = [
+    { id: 1, name: "Grand Presidential Suite", desc: "Panoramic ocean views, private terrace, marble bathroom, and butler service.", price: 890, img: "https://images.pexels.com/photos/271618/pexels-photo-271618.jpeg?auto=compress&cs=tinysrgb&w=600" },
+    { id: 2, name: "Skyline Penthouse", desc: "Two-story penthouse with glass elevator, private cinema & rooftop jacuzzi.", price: 1250, img: "https://images.pexels.com/photos/2587054/pexels-photo-2587054.jpeg?auto=compress&cs=tinysrgb&w=600" },
+    { id: 3, name: "Luxury Sea View", desc: "Spacious suite with king bed, rainfall shower, and furnished balcony.", price: 540, img: "https://images.pexels.com/photos/1648776/pexels-photo-1648776.jpeg?auto=compress&cs=tinysrgb&w=600" }
+  ];
+
+  function renderRooms() {
+    const container = document.getElementById('roomsContainer');
+    if (!container) return;
+    container.innerHTML = '';
+    roomsData.forEach(room => {
+      const col = document.createElement('div');
+      col.className = 'col-md-6 col-lg-4';
+      col.innerHTML = `
+        <div class="card card-lux h-100">
+          <img src="${room.img}" class="room-img" alt="${room.name}">
+          <div class="card-body">
+            <h4 class="card-title fw-semibold">${room.name}</h4>
+            <p class="card-text text-secondary">${room.desc}</p>
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <span class="price-tag">$${room.price}</span>
+              <span class="small text-muted">/ night</span>
+              <button class="btn btn-outline-gold btn-sm book-room-btn" data-room="${room.name}" data-price="${room.price}">Book Now →</button>
+            </div>
+          </div>
+        </div>
+      `;
+      container.appendChild(col);
+    });
+    // Attach dynamic booking event after rendering
+    document.querySelectorAll('.book-room-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const roomName = btn.getAttribute('data-room');
+        const price = btn.getAttribute('data-price');
+        alert(`✨ You selected ${roomName} ($${price}/night). Our concierge will contact you shortly to confirm your luxurious stay.`);
+      });
+    });
+  }
+
+  // ====================== TESTIMONIALS DATA (JS dynamic) ======================
+  const testimonials = [
+    { name: "Victoria Chen", role: "Frequent Traveler", text: "The attention to detail at StayLux is unmatched. From check-in to the spa, every moment felt curated for us. Absolutely magnificent.", rating: 5 },
+    { name: "Marcus Thorne", role: "Business Executive", text: "Impeccable service and world-class dining. The rooftop infinity pool is a masterpiece. I'll never stay anywhere else in Malibu.", rating: 5 },
+    { name: "Elena Rossi", role: "Interior Designer", text: "Design, ambiance, and hospitality — StayLux redefines luxury. The Presidential Suite views are breathtaking at sunset.", rating: 5 }
+  ];
+
+  function renderTestimonials() {
+    const container = document.getElementById('testimonialsContainer');
+    if (!container) return;
+    container.innerHTML = '';
+    testimonials.forEach(t => {
+      const col = document.createElement('div');
+      col.className = 'col-md-6 col-lg-4';
+      col.innerHTML = `
+        <div class="testimonial-card h-100">
+          <div class="d-flex mb-3">
+            <i class="bi bi-chat-quote-fill fs-2 me-2" style="color:#c7a252;"></i>
+            <div>
+              <i class="bi bi-star-fill text-warning"></i><i class="bi bi-star-fill text-warning"></i><i class="bi bi-star-fill text-warning"></i><i class="bi bi-star-fill text-warning"></i><i class="bi bi-star-fill text-warning"></i>
+            </div>
+          </div>
+          <p class="fst-italic">"${t.text}"</p>
+          <h6 class="mb-0 fw-bold">${t.name}</h6>
+          <small class="text-muted">${t.role}</small>
+        </div>
+      `;
+      container.appendChild(col);
+    });
+  }
+
+  // ====================== INTERACTIVE JS: BOOKING ALERTS, SUBSCRIBE, CONTACT ======================
+  function setupEventListeners() {
+    // Book buttons (hero & header)
+    const headerBookBtn = document.getElementById('bookNowBtnHeader');
+    const heroBookBtn = document.getElementById('heroBookBtn');
+    const exploreBtn = document.getElementById('exploreBtn');
+    
+    if (headerBookBtn) {
+      headerBookBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        showBookingPrompt();
+      });
+    }
+    if (heroBookBtn) {
+      heroBookBtn.addEventListener('click', () => showBookingPrompt());
+    }
+    if (exploreBtn) {
+      exploreBtn.addEventListener('click', () => {
+        document.getElementById('rooms')?.scrollIntoView({ behavior: 'smooth' });
+      });
+    }
+
+    // Newsletter subscription with vanilla JS
+    const subscribeBtn = document.getElementById('subscribeBtn');
+    const newsEmail = document.getElementById('newsEmail');
+    const subscribeMsgDiv = document.getElementById('subscribeMsg');
+    if (subscribeBtn) {
+      subscribeBtn.addEventListener('click', () => {
+        const email = newsEmail?.value.trim();
+        if (!email || !email.includes('@') || !email.includes('.')) {
+          subscribeMsgDiv.innerHTML = '<span class="text-danger">Please enter a valid email address.</span>';
+          return;
+        }
+        subscribeMsgDiv.innerHTML = '<span class="text-success">✓ Thank you! You’ll receive exclusive StayLux offers.</span>';
+        newsEmail.value = '';
+        setTimeout(() => { subscribeMsgDiv.innerHTML = ''; }, 4000);
+      });
+    }
+
+    // Contact form message
+    const sendMsgBtn = document.getElementById('sendMsgBtn');
+    const contactFeedback = document.getElementById('contactFeedback');
+    if (sendMsgBtn) {
+      sendMsgBtn.addEventListener('click', () => {
+        const name = document.getElementById('guestName')?.value.trim();
+        const email = document.getElementById('guestEmailContact')?.value.trim();
+        const msg = document.getElementById('guestMsg')?.value.trim();
+        if (!name || !email || !msg) {
+          contactFeedback.innerHTML = '<span class="text-danger">Please fill all fields.</span>';
+          return;
+        }
+        if (!email.includes('@')) {
+          contactFeedback.innerHTML = '<span class="text-danger">Valid email required.</span>';
+          return;
+        }
+        contactFeedback.innerHTML = '<span class="text-success">✓ Thank you, ' + name + '! Our team will reply within 2 hours.</span>';
+        document.getElementById('guestName').value = '';
+        document.getElementById('guestEmailContact').value = '';
+        document.getElementById('guestMsg').value = '';
+        setTimeout(() => { contactFeedback.innerHTML = ''; }, 4500);
+      });
+    }
+
+    // Smooth scroll for all nav links
+    document.querySelectorAll('.nav-link, .footer-link').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const hash = this.getAttribute('href');
+        if (hash && hash.startsWith('#') && hash !== '#') {
+          e.preventDefault();
+          const targetEl = document.querySelector(hash);
+          if (targetEl) {
+            targetEl.scrollIntoView({ behavior: 'smooth' });
+            // update active class optional
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+            this.classList.add('active');
+          }
+        }
+      });
+    });
+  }
+
+  function showBookingPrompt() {
+    // enhanced JS booking interaction
+    const userChoice = confirm("🌟 Ready to experience StayLux elegance? Click OK to start your reservation or Cancel to explore more.");
+    if (userChoice) {
+      alert("Our luxury reservation team will reach out within minutes. Alternatively, call +1 (888) 794-2589 for instant VIP booking.");
+    } else {
+      // subtle fallback: scroll to rooms
+      document.getElementById('rooms')?.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+
+  // function to handle navbar active highlight on scroll (simple)
+  function handleScrollSpy() {
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      const scrollPos = window.scrollY + 120;
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.offsetHeight;
+        if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+          current = section.getAttribute('id');
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        const href = link.getAttribute('href')?.substring(1);
+        if (href === current) {
+          link.classList.add('active');
+        }
+      });
+    });
+  }
+
+  // Init all dynamic rendering and events
+  function init() {
+    renderRooms();
+    renderTestimonials();
+    setupEventListeners();
+    handleScrollSpy();
+  }
+
+  init();
+</script>
+</body>
+</html>
